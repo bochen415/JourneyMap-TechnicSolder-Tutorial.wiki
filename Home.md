@@ -145,7 +145,7 @@ If you are using a direct path in the solder configuration file, example:
 ```
 'repo_location' => '/var/www/repository/',
 ```
-the file should be left in the mods repository for the app to access it (it will not be used a a source of mod downloads).
+the file should be left in the mods repository for the app to access it (it will not be used as a source of mod downloads).
 If you repo_location variable in solder.php is set to a remote repository like this:
 
 ```
