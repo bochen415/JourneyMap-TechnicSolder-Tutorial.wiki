@@ -6,7 +6,7 @@ JourneyMap authors have uploaded a solder-friendly mod download that complies wi
 ```
 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download
 ```
-This link above will generate Curse points when downloaded. To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
+To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
 
 Let's add this file to the mods repository first for it to be visible in the solder webgui.
 The file's name is 
