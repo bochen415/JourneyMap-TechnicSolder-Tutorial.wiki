@@ -1,4 +1,4 @@
-Welcome to the JourneyMap-TechnicSolder-Totorial wiki!
+This Tutorial aims for integrating a remote CurseForge mod download in the Technic Solder mods repository.
 
 To enable this feature few simple steps need to be done but take note that [Technic Solder](http://solder.io/) is intended for experienced system administrators and this short tutorial will not include installing solder, for this go to the [Solder Documentation](http://docs.solder.io/) site.
 
