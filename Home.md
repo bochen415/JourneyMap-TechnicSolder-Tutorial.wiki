@@ -149,6 +149,6 @@ the file should be left in the mods repository for the app to access it (it will
 If you repo_location variable in solder.php is set to a remote repository like this:
 
 ```
-'repo_location' => 'http://repository.example.com',
+'repo_location' => 'http://repository.example.com/',
 ```
 the file can be deleted locally becouse it will be downloaded from CurseForge servers.
