@@ -1,14 +1,14 @@
 Welcome to the JourneyMap-TechnicSolder-Totorial wiki!
 
-To enable this feature few simple steps need to be done but take note that [Technic Solder](http://solder.io/) is inteded for experienced system administrators and this short tutorial will not include installing solder, for this go to the [Solder Documentation](http://docs.solder.io/) site.
+To enable this feature few simple steps need to be done but take note that [Technic Solder](http://solder.io/) is intended for experienced system administrators and this short tutorial will not include installing solder, for this go to the [Solder Documentation](http://docs.solder.io/) site.
 
 JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), the upload is visible on JorneyMap's CurseForge [page](http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259). The direct download link for that mod can now be pulled from CurseForge and it looks like this:
 ```
 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download
 ```
-This link above will generate Curse points when downloaded. To inlude it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
+This link above will generate Curse points when downloaded. To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
 
-Let's add this file to the mods repository first for it to be visible in the solder gui.
+Let's add this file to the mods repository first for it to be visible in the solder webgui.
 The file's name is 
 
     journeymap-1.7.10-5.1.0rc3-unlimited.zip
@@ -60,7 +60,7 @@ server {
     }
 }
 ```
-Take note that the above configuration is utilizing seperate subdomains for the mods repository (recommended configuration). If you are using the same domain for the mods repository and for the solder app the paths need to be changed acordingally.
+Take note that the above configuration is utilizing seperate subdomains for the mods repository (recommended configuration). If you are using the same domain for the mods repository and for the solder app the paths need to be changed accordingly.
 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
@@ -145,10 +145,10 @@ If you are using a direct path in the solder configuration file, example:
 ```
 'repo_location' => '/var/www/repository/',
 ```
-the file should be left in the mods repository for the app to access it (it will not be used as a source of mod downloads).
-If you repo_location variable in solder.php is set to a remote repository like this:
+the file should be left in the mods repository for the app to access it (it will not be used as a source for mod downloads).
+If your repo_location variable in solder.php is set to a remote repository like this:
 
 ```
 'repo_location' => 'http://repository.example.com/',
 ```
-the file can be deleted locally becouse it will be downloaded from CurseForge servers.
+the file can be deleted locally because it will be downloaded from CurseForge servers.
