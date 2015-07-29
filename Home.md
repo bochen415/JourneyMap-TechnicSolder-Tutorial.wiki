@@ -8,12 +8,12 @@ http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/dow
 ```
 To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
 
-Let's add this file to the mods repository first for it to be visible in the solder webgui.
+Let's add this file to the mods repository first for it to be visible in the solder interface.
 The file's name is 
 
     journeymap-1.7.10-5.1.0rc3-unlimited.zip
 
-so in our mods repository in the /mods folder we can make a 'journeymap' folder and place the file inside. Next we can log in to the solder webgui and add the mod as usual with the mod slug 'journeymap' and the mod version '1.7.10-5.1.0rc3-unlimited' to generate the proper repository link and to let solder create md5 hash of the file.
+so in our mods repository in the /mods folder we can make a 'journeymap' folder and place the file inside. Next we can log in to the solder webui and add the mod as usual with the mod slug 'journeymap' and the mod version '1.7.10-5.1.0rc3-unlimited' to generate the proper repository link and to let solder create md5 hash of the file.
 
 Now let's try making the changes with the example mods repository nginx web server [configuration](http://docs.solder.io/v0.7/docs/example-web-server-configs). 
 Here it is with our 'example.com' website and our 'repository' subdomain:
@@ -60,7 +60,7 @@ server {
     }
 }
 ```
-Take note that the above configuration is utilizing seperate subdomains for the mods repository (recommended configuration). If you are using the same domain for the mods repository and for the solder app the paths need to be changed accordingly.
+Take note that the above configuration is utilizing separate subdomains for the mods repository (recommended configuration). If you are using the same domain for the mods repository and for the solder app the paths need to be changed accordingly.
 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
@@ -156,4 +156,4 @@ the file can be deleted locally because it will be downloaded from CurseForge se
 
 bochen415
 
-all credit goes to GenPage
+all credit goes to GenPage and techbrew
