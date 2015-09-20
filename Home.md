@@ -2,18 +2,18 @@
 
 To enable this feature few simple steps need to be done but take note that [Technic Solder](http://solder.io/) is intended for experienced system administrators and this short tutorial will not include installing solder, for this go to the [Solder Documentation](http://docs.solder.io/) site.
 
-JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), the upload is visible on JorneyMap's CurseForge [page](http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259). The direct download link for that mod can now be pulled from CurseForge and it looks like this:
+JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), the upload is visible on JorneyMap's CurseForge [page](http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175). The direct download link for that mod can now be pulled from CurseForge and it looks like this:
 ```
-http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download
+http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download
 ```
 To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
 
 Let's add this file to the mods repository first for it to be visible in the solder interface.
 The file's name is 
 
-    journeymap-1.7.10-5.1.0rc3-unlimited.zip
+    journeymap-1.7.10-5.1.0-unlimited.zip
 
-so in our mods repository in the /mods folder we can make a 'journeymap' folder and place the file inside. Next we can log in to the solder webui and add the mod as usual with the mod slug 'journeymap' and the mod version '1.7.10-5.1.0rc3-unlimited' to generate the proper repository link and to let solder create md5 hash of the file.
+so in our mods repository in the /mods folder we can make a 'journeymap' folder and place the file inside. Next we can log in to the solder web gui and add the mod as usual with the mod slug 'journeymap' and the mod version '1.7.10-5.1.0-unlimited' to generate the proper repository link and to let solder create md5 hash of the file.
 
 Now let's try making the changes with the example mods repository nginx web server [configuration](http://docs.solder.io/v0.7/docs/example-web-server-configs). 
 Here it is with our 'example.com' website and our 'repository' subdomain:
@@ -64,8 +64,8 @@ Take note that the above configuration is utilizing separate subdomains for the 
 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
-    location /mods/journeymap/journeymap-1.7.10-5.1.0rc3-unlimited.zip {
-        return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download;
+    location /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
+        return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download;
     }
 ```
 to our nginx config file and place it inside the 'server' section like this:
@@ -110,8 +110,8 @@ server {
             expires 365d;
     }
     
-    location /mods/journeymap/journeymap-1.7.10-5.1.0rc3-unlimited.zip {
-        return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download;
+    location /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
+        return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download;
     }
 }
 ```
@@ -120,11 +120,11 @@ Now we need to restart the nginx service to apply the changes.
 
 To verify your settings you can issue:
 ```
-wget -S http://repository.example.com/mods/journeymap/journeymap-1.7.10-5.1.0rc3-unlimited.zip
+wget -S http://repository.example.com/mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip
 ```
 to get a full server response or a simple
 ```
-curl http://repository.example.com/mods/journeymap/journeymap-1.7.10-5.1.0rc3-unlimited.zip
+curl http://repository.example.com/mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip
 ```
 to get the 301 status code only.
 
@@ -136,7 +136,7 @@ The server answer when using wget should contain something this:
   Content-Type: text/html
   Content-Length: 184
   Connection: keep-alive
-  Location: http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2242259/download
+  Location: http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download
 ```
 
 **Warning:**
