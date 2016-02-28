@@ -64,7 +64,7 @@ Take note that the above configuration is utilizing separate subdomains for the 
 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
-    location /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
+    location = /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
         return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download;
     }
 ```
@@ -110,7 +110,7 @@ server {
             expires 365d;
     }
     
-    location /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
+    location = /mods/journeymap/journeymap-1.7.10-5.1.0-unlimited.zip {
         return 301 http://minecraft.curseforge.com/mc-mods/32274-journeymap-32274/files/2245175/download;
     }
 }
