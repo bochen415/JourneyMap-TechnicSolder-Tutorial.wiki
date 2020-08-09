@@ -5,7 +5,7 @@ To enable this feature few simple steps need to be done but take note that [Tech
 The JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), the upload is visible on [JourneyMap's CurseForge page](https://www.curseforge.com/minecraft/mc-mods/journeymap). The direct download link for that mod can now be pulled from CurseForge and it looks like this:
 
 ```
-https://www.curseforge.com/minecraft/mc-mods/journeymap/download/2981596
+https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip
 ```
 
 To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
@@ -67,7 +67,7 @@ Take note that the above configuration is utilizing separate subdomains for the 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
     location = /mods/journeymap/journeymap-1.15.2-5.7.0b3.zip {
-        return 301 https://www.curseforge.com/minecraft/mc-mods/journeymap/download/2981596;
+        return 301 https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip;
     }
 ```
 to our nginx config file and place it inside the 'server' section like this:
@@ -113,7 +113,7 @@ server {
     }
     
     location = /mods/journeymap/journeymap-1.15.2-5.7.0b3.zip {
-        return 301 https://www.curseforge.com/minecraft/mc-mods/journeymap/download/2981596;
+        return 301 https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip;
     }
 }
 ```
@@ -138,7 +138,7 @@ The server answer when using wget should contain something this:
   Content-Type: text/html
   Content-Length: 184
   Connection: keep-alive
-  Location: https://www.curseforge.com/minecraft/mc-mods/journeymap/download/2981596
+  Location: https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip
 ```
 
 **Warning:**
