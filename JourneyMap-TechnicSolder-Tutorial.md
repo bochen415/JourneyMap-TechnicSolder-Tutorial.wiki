@@ -2,7 +2,14 @@
 
 To enable this feature few simple steps need to be done but take note that [Technic Solder](http://solder.io/) is intended for experienced system administrators and this short tutorial will not include installing solder, for this go to the [Solder Documentation](http://docs.solder.io/) site.
 
-The JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), the upload is visible on [JourneyMap's CurseForge page](https://www.curseforge.com/minecraft/mc-mods/journeymap). The direct download link for that mod can now be pulled from CurseForge and it looks like this:
+The JourneyMap authors have uploaded a solder-friendly mod download that complies with the solder mods repository [structure](http://docs.solder.io/v0.7/docs/zip-file-structure), which is uploaded as part of each release on [JourneyMap's CurseForge page](https://www.curseforge.com/minecraft/mc-mods/journeymap). You'll need to get the direct URL for the solder-friendly version of the mod by following these instructions:
+
+1. Go to [JourneyMap's CurseForge page](https://www.curseforge.com/minecraft/mc-mods/journeymap) and find the version you'd like to add to your modpack.
+2. Scroll down to the Solder-compatible zip file and download it to your computer.
+3. Open the "Downloads" menu in your browser (you can usually just press `CTRL+J` for this).
+4. Find the zip file you just downloaded, and use "copy download link" to get the direct URL. You may need to right-click the zip file to find this option.
+
+The direct URL should look like this:
 
 ```
 https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip
@@ -10,10 +17,9 @@ https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip
 
 To include it in the Technic Solder mod repository a simple URL redirection should be set in it's web server configuration. 
 
-Let's add this file to the mods repository first for it to be visible in the solder interface.
-In this case, the file's name is
+Let's add this file to the mods repository first for it to be visible in the solder interface. In this case, the file's name is
 
-    journeymap-1.15.2-5.7.0b3.zip
+    [solder]journeymap-1.15.2-5.7.0b3.zip
 
 so in our mods repository in the /mods folder we can make a 'journeymap' folder and place the file inside. Next we can log in to the solder web gui and add the mod as usual with the mod slug 'journeymap' and the mod version '1.15.2-5.7.0b3' to generate the proper repository link and to let solder create md5 hash of the file.
 
@@ -66,7 +72,7 @@ Take note that the above configuration is utilizing separate subdomains for the 
 
 We need the server to answer with a 301 Moved Permanently status code to redirect our file request to CurseForge servers, so we need to add
 ```  
-    location = /mods/journeymap/journeymap-1.15.2-5.7.0b3.zip {
+    location = /mods/journeymap/[solder]journeymap-1.15.2-5.7.0b3.zip {
         return 301 https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip;
     }
 ```
@@ -112,7 +118,7 @@ server {
             expires 365d;
     }
     
-    location = /mods/journeymap/journeymap-1.15.2-5.7.0b3.zip {
+    location = /mods/journeymap/[solder]journeymap-1.15.2-5.7.0b3.zip {
         return 301 https://edge.forgecdn.net/files/2981/596/[solder]journeymap-1.15.2-5.7.0b3.zip;
     }
 }
@@ -122,11 +128,11 @@ Now we need to restart the nginx service to apply the changes.
 
 To verify your settings you can issue:
 ```
-wget -S http://repository.example.com/mods/journeymap/journeymap-1.15.2-5.7.0b3.zip
+wget -S http://repository.example.com/mods/journeymap/[solder]journeymap-1.15.2-5.7.0b3.zip
 ```
 to get a full server response or a simple
 ```
-curl http://repository.example.com/mods/journeymap/journeymap-1.15.2-5.7.0b3.zip
+curl http://repository.example.com/mods/journeymap/[solder]journeymap-1.15.2-5.7.0b3.zip
 ```
 to get the 301 status code only.
 
